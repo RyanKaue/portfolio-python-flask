@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Contato | Portfólio Python{% endblock %}
+
+{% block content %}
+<section class="container section">
+    <div class="section-header">
+        <h1 class="section-title">Entre em Contato</h1>
+        <p class="section-subtitle">Tem um projeto em mente ou gostaria de conversar sobre oportunidades? Envie uma mensagem no formulário abaixo.</p>
+    </div>
+
+    <div class="contact-wrapper">
+        <div class="contact-info">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Vamos conversar!</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;">
+                Estou sempre aberto a novos desafios, projetos de consultoria, desenvolvimento freelance ou propostas de trabalho em tempo integral.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fa-solid fa-envelope"></i>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.95rem;">E-mail profissional</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">seu.email@exemplo.com</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fa-brands fa-github"></i>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.95rem;">GitHub</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">github.com/seu-usuario</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fa-brands fa-linkedin"></i>
+                </div>
+                <div>
+                    <h4 style="font-size: 0.95rem;">LinkedIn</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">linkedin.com/in/seu-perfil</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem;">Formulário de Mensagem</h2>
+
+            <form method="POST" action="{{ url_for('main.contato') }}" novalidate>
+                {{ form.hidden_tag() }}
+
+                <div class="form-group">
+                    {{ form.nome.label(class="form-label") }}
+                    {{ form.nome(class="form-control" ~ (' is-invalid' if form.nome.errors else '')) }}
+                    {% for error in form.nome.errors %}
+                        <div class="form-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control" ~ (' is-invalid' if form.email.errors else '')) }}
+                    {% for error in form.email.errors %}
+                        <div class="form-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.assunto.label(class="form-label") }}
+                    {{ form.assunto(class="form-control" ~ (' is-invalid' if form.assunto.errors else '')) }}
+                    {% for error in form.assunto.errors %}
+                        <div class="form-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <div class="form-group">
+                    {{ form.mensagem.label(class="form-label") }}
+                    {{ form.mensagem(class="form-control" ~ (' is-invalid' if form.mensagem.errors else '')) }}
+                    {% for error in form.mensagem.errors %}
+                        <div class="form-error"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                {{ form.submit(class="btn btn-primary", style="width: 100%; justify-content: center; padding: 0.85rem;") }}
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

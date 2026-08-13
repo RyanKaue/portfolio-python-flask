@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Página Não Encontrada (404){% endblock %}
+
+{% block content %}
+<section class="container section" style="text-align: center; padding: 6rem 0;">
+    <div style="font-size: 5rem; color: var(--accent-cyan); font-weight: 800; font-family: var(--font-title);">404</div>
+    <h1 style="font-size: 2rem; margin-bottom: 1rem;">Ops! Página não encontrada</h1>
+    <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem;">A página que você está procurando pode ter sido removida, alterada de nome ou está temporariamente indisponível.</p>
+    <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Voltar para o Início
+    </a>
+</section>
+{% endblock %}

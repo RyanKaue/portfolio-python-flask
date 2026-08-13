@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}{{ projeto.titulo }} | Detalhes do Projeto{% endblock %}
+
+{% block content %}
+<section class="container section">
+    <a href="{{ url_for('main.projetos') }}" style="display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 500;">
+        <i class="fa-solid fa-arrow-left"></i> Voltar para Projetos
+    </a>
+
+    <div style="margin-bottom: 2rem;">
+        {% if projeto.destaque %}
+        <span class="badge-featured" style="position: static; display: inline-block; margin-bottom: 1rem;">
+            <i class="fa-solid fa-star"></i> Projeto em Destaque
+        </span>
+        {% endif %}
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">{{ projeto.titulo }}</h1>
+        <p style="color: var(--text-muted); font-size: 1.1rem;">{{ projeto.resumo }}</p>
+    </div>
+
+    <div class="project-detail-body">
+        <div>
+            <!-- Imagem ou Placeholder Visual -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); overflow: hidden; height: 350px; display: flex; align-items: center; justify-content: center; margin-bottom: 2rem;">
+                {% if projeto.imagem %}
+                    <img src="{{ url_for('static', filename=projeto.imagem) }}" alt="{{ projeto.titulo }}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div style="display: none; flex-direction: column; align-items: center; gap: 1rem; color: var(--accent-cyan);">
+                        <i class="fa-solid fa-code fa-4x"></i>
+                        <span style="font-size: 1.2rem; font-weight: 600;">{{ projeto.titulo }}</span>
+                    </div>
+                {% else %}
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; color: var(--accent-cyan);">
+                        <i class="fa-solid fa-code fa-4x"></i>
+                        <span style="font-size: 1.2rem; font-weight: 600;">{{ projeto.titulo }}</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Descrição Detalhada -->
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius-lg);">
+                <h3 style="margin-bottom: 1rem; font-size: 1.4rem;">Sobre o Projeto</h3>
+                <div style="color: var(--text-main); font-size: 1.05rem; white-space: pre-line; line-height: 1.8;">
+                    {{ projeto.descricao }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar de Metadados -->
+        <div>
+            <div class="project-meta-box">
+                <h3 style="font-size: 1.2rem; margin-bottom: 1.25rem;">Informações Técnicas</h3>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; text-transform: uppercase; font-weight: 700;">Tecnologias Utilizadas</label>
+                    <div class="tech-tags">
+                        {% for tech in projeto.tech_list() %}
+                            <span class="tech-tag" style="font-size: 0.85rem; padding: 0.35rem 0.75rem;">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% if projeto.data_criacao %}
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.25rem; text-transform: uppercase; font-weight: 700;">Data de Criação</label>
+                    <p style="color: var(--text-main); font-size: 0.95rem;">{{ projeto.data_criacao.strftime('%d/%m/%Y') }}</p>
+                </div>
+                {% endif %}
+
+                <div style="display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+                    {% if projeto.link_repositorio %}
+                    <a href="{{ projeto.link_repositorio }}" target="_blank" class="btn btn-secondary" style="justify-content: center;">
+                        <i class="fa-brands fa-github"></i> Repositório no GitHub
+                    </a>
+                    {% endif %}
+                    {% if projeto.link_demo %}
+                    <a href="{{ projeto.link_demo }}" target="_blank" class="btn btn-primary" style="justify-content: center;">
+                        <i class="fa-solid fa-external-link"></i> Acessar Demonstração
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

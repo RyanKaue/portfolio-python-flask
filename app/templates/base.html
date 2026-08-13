@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Projetos e Arquitetura de Software em Python - Desenvolvedor Fullstack / Backend.">
+    <title>{% block title %}Portfólio Python & Arquitetura{% endblock %}</title>
+
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header & Navegação -->
+    <header class="header">
+        <div class="container nav-wrapper">
+            <a href="{{ url_for('main.home') }}" class="logo">
+                <i class="fa-solid fa-code" style="color: var(--accent-cyan);"></i>
+                DevPortfolio <span class="logo-badge">PYTHON</span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="{{ url_for('main.home') }}" class="nav-link {% if request.endpoint == 'main.home' %}active{% endif %}">Início</a></li>
+                    <li><a href="{{ url_for('main.sobre') }}" class="nav-link {% if request.endpoint == 'main.sobre' %}active{% endif %}">Sobre Mim</a></li>
+                    <li><a href="{{ url_for('main.projetos') }}" class="nav-link {% if request.endpoint == 'main.projetos' or request.endpoint == 'main.projeto_detalhe' %}active{% endif %}">Projetos</a></li>
+                    <li><a href="{{ url_for('main.contato') }}" class="nav-link {% if request.endpoint == 'main.contato' %}active{% endif %}">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Bloco de Notificações Flash -->
+    <div class="container alert-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        <i class="fa-solid {% if category == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %}"></i>
+                        <span>{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Desenvolvido com Python & Flask | Arquitetura de Software</p>
+            <div style="margin-top: 0.75rem; display: flex; justify-content: center; gap: 1.25rem;">
+                <a href="https://github.com" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github fa-lg"></i></a>
+                <a href="https://linkedin.com" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin fa-lg"></i></a>
+                <a href="mailto:seu.email@exemplo.com" aria-label="E-mail"><i class="fa-solid fa-envelope fa-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

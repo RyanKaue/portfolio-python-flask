@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Início | Portfólio Python & Arquitetura{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="container hero-section">
+    <div>
+        <div class="hero-tag">
+            <i class="fa-solid fa-sparkles"></i> Desenvolvedor Backend & Arquitetura
+        </div>
+        <h1 class="hero-title">
+            Construindo soluções robustas em <span>Python & Flask</span>.
+        </h1>
+        <p class="hero-subtitle">
+            Especialista no desenvolvimento de aplicações web escaláveis, APIs RESTful, modelagem de banco de dados e arquitetura de código limpo.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('main.projetos') }}" class="btn btn-primary">
+                <i class="fa-solid fa-folder-open"></i> Ver Projetos
+            </a>
+            <a href="{{ url_for('main.contato') }}" class="btn btn-secondary">
+                <i class="fa-solid fa-paper-plane"></i> Entrar em Contato
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="profile-avatar">
+            <i class="fa-brands fa-python"></i>
+        </div>
+        <h3>Python Architecture Specialist</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem;">
+            Clean Code • MVC • SQLAlchemy • Docker
+        </p>
+
+        <div class="stat-grid">
+            <div class="stat-item">
+                <h4>{{ total_projetos }}+</h4>
+                <p>Projetos no Ar</p>
+            </div>
+            <div class="stat-item">
+                <h4>100%</h4>
+                <p>Código Testado</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Habilidades & Stack Tecnológica -->
+<section class="section" style="background: rgba(15, 23, 42, 0.4); border-y: 1px solid var(--border-color);">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Especialidades Técnicas</h2>
+            <p class="section-subtitle">Tecnologias e padrões de arquitetura utilizados no dia a dia para desenvolver software de alta performance.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-brands fa-python"></i></div>
+                <h3 class="skill-title">Python 3.11+</h3>
+                <p class="skill-desc">Desenvolvimento rápido, legível e orientado a objetos com suporte às últimas features da linguagem.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-server"></i></div>
+                <h3 class="skill-title">Flask & Web APIs</h3>
+                <p class="skill-desc">Arquitetura baseada em micro-frameworks, Blueprints, REST APIs e renderização dinâmica Jinja2.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-database"></i></div>
+                <h3 class="skill-title">SQLAlchemy & SQLite/Postgres</h3>
+                <p class="skill-desc">Modelagem ORM, relacioamentos complexos, migrações e otimização de consultas SQL.</p>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="skill-title">Segurança & Boas Práticas</h3>
+                <p class="skill-desc">Proteção CSRF, sanitização de dados, variáveis de ambiente seguras (.env) e autenticação.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projetos em Destaque -->
+<section class="section container">
+    <div class="section-header">
+        <h2 class="section-title">Projetos em Destaque</h2>
+        <p class="section-subtitle">Uma seleção dos principais trabalhos desenvolvidos com foco em solução de problemas e arquitetura sólida.</p>
+    </div>
+
+    <div class="projects-grid">
+        {% for projeto in projetos %}
+        <div class="project-card">
+            <div class="project-img-wrapper">
+                <span class="badge-featured"><i class="fa-solid fa-star"></i> Destaque</span>
+                {% if projeto.imagem %}
+                    <img src="{{ url_for('static', filename=projeto.imagem) }}" alt="{{ projeto.titulo }}" class="project-card-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="project-img-placeholder" style="display: none;">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span style="font-size: 0.9rem;">{{ projeto.titulo }}</span>
+                    </div>
+                {% else %}
+                    <div class="project-img-placeholder">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span style="font-size: 0.9rem;">{{ projeto.titulo }}</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="project-content">
+                <h3 class="project-title">{{ projeto.titulo }}</h3>
+                <p class="project-description">{{ projeto.resumo or projeto.descricao[:120] ~ '...' }}</p>
+
+                <div class="tech-tags">
+                    {% for tech in projeto.tech_list() %}
+                        <span class="tech-tag">{{ tech }}</span>
+                    {% endfor %}
+                </div>
+
+                <div class="project-footer">
+                    <a href="{{ url_for('main.projeto_detalhe', id=projeto.id) }}" style="font-weight: 600; font-size: 0.9rem;">
+                        Ver Detalhes <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    {% if projeto.link_repositorio %}
+                    <a href="{{ projeto.link_repositorio }}" target="_blank" style="color: var(--text-muted);" title="Código no GitHub">
+                        <i class="fa-brands fa-github fa-lg"></i>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 3rem;">
+            <p>Nenhum projeto em destaque no momento.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: center; margin-top: 3rem;">
+        <a href="{{ url_for('main.projetos') }}" class="btn btn-secondary">
+            Ver Todos os Projetos <i class="fa-solid fa-arrow-right"></i>
+        </a>
+    </div>
+</section>
+{% endblock %}

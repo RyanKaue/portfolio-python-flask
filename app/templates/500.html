@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}Erro Interno do Servidor (500){% endblock %}
+
+{% block content %}
+<section class="container section" style="text-align: center; padding: 6rem 0;">
+    <div style="font-size: 5rem; color: #fca5a5; font-weight: 800; font-family: var(--font-title);">500</div>
+    <h1 style="font-size: 2rem; margin-bottom: 1rem;">Erro Interno no Servidor</h1>
+    <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem;">Desculpe! Ocorreu um problema inesperado em nossos servidores. Nossa equipe já foi notificada.</p>
+    <a href="{{ url_for('main.home') }}" class="btn btn-primary">
+        <i class="fa-solid fa-house"></i> Voltar para o Início
+    </a>
+</section>
+{% endblock %}

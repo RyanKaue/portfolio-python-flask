@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre Mim | Portfólio Python & Arquitetura{% endblock %}
+
+{% block content %}
+<section class="container section">
+    <div class="section-header">
+        <h1 class="section-title">Sobre Mim</h1>
+        <p class="section-subtitle">Conheça minha trajetória profissional, filosofia de desenvolvimento e experiência técnica.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start;">
+        <div class="hero-card" style="text-align: center;">
+            <div class="profile-avatar" style="margin: 0 auto 1.5rem;">
+                <i class="fa-solid fa-user-gear"></i>
+            </div>
+            <h3>Desenvolvedor Backend / Fullstack</h3>
+            <p style="color: var(--accent-cyan); font-weight: 600; margin-top: 0.25rem;">Especialista Python & Arquitetura</p>
+            
+            <div style="margin-top: 1.5rem; text-align: left; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+                <div style="margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <strong style="color: var(--text-main);">Localização:</strong> Brasil
+                </div>
+                <div style="margin-bottom: 0.75rem; color: var(--text-muted); font-size: 0.9rem;">
+                    <strong style="color: var(--text-main);">Foco Atual:</strong> Microserviços & Arquitetura de Software
+                </div>
+                <div style="color: var(--text-muted); font-size: 0.9rem;">
+                    <strong style="color: var(--text-main);">Idiomas:</strong> Português, Inglês Técnico
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem;">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--accent-cyan);">Trajetória e Filosofia</h2>
+                <p style="color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem;">
+                    Sou desenvolvedor focado na construção de sistemas eficientes, sustentáveis e seguros utilizando o ecossistema Python. Acredito na aplicação rigorosa dos princípios de Clean Code, SOLID e padrões de projeto (Design Patterns) para entregar soluções que facilitem a evolução do produto no longo prazo.
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.8;">
+                    Minha experiência engloba a criação de aplicações web com Flask, integração de ORMs como SQLAlchemy, criação de APIs REST bem documentadas, além da implementação de rotinas automatizadas de testes e containerização com Docker.
+                </p>
+            </div>
+
+            <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: var(--radius-lg);">
+                <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--accent-cyan);">Padrões & Práticas Utilizadas</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem;">
+                    <div style="padding: 1rem; background: rgba(15, 23, 42, 0.6); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <h4 style="color: var(--text-main); margin-bottom: 0.4rem;"><i class="fa-solid fa-cube" style="color: var(--accent-cyan);"></i> Arquitetura MVC</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Separação clara entre Rotas, Regras de Negócio (Services) e Modelos de Banco de Dados.</p>
+                    </div>
+
+                    <div style="padding: 1rem; background: rgba(15, 23, 42, 0.6); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <h4 style="color: var(--text-main); margin-bottom: 0.4rem;"><i class="fa-solid fa-vial" style="color: var(--accent-cyan);"></i> Testes Automatizados</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Suíte de testes unitários e de integração com pytest para prevenção de regressões.</p>
+                    </div>
+
+                    <div style="padding: 1rem; background: rgba(15, 23, 42, 0.6); border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+                        <h4 style="color: var(--text-main); margin-bottom: 0.4rem;"><i class="fa-solid fa-lock" style="color: var(--accent-cyan);"></i> Segurança em Primeiro Lugar</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem;">Validação de entradas, mitigação de vulnerabilidades OWASP e gestão segura de segredos via .env.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
