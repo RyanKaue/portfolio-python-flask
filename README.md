@@ -1,6 +1,6 @@
 # Aplicação de Portfólio em Python — Flask & Arquitetura de Software
 
-Aplicação web profissional de portfólio pessoal 100% funcional construída em Python com o micro-framework **Flask**, persitência de dados via **SQLAlchemy (SQLite)**, formulários validados com **Flask-WTF**, arquitetura em camadas (MVC), estilo responsivo e suíte de testes com **pytest**.
+Aplicação web pessoal 100% funcional construída em Python com o micro-framework **Flask**, persitência de dados via **SQLAlchemy (SQLite)**, formulários validados com **Flask-WTF**, arquitetura em camadas (MVC), estilo responsivo e suíte de testes com **pytest**.
 
 ---
 
